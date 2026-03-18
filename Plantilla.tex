@@ -1,0 +1,205 @@
+\documentclass[a4paper]{article} % Formato de plantilla que vamos a utilizar
+
+\usepackage[utf8]{inputenc} % Carácteres especiales
+\usepackage[spanish]{babel} % Carácteres especiales
+\usepackage{graphicx} % Para la inserción de imágenes
+\usepackage[table,xcdraw]{xcolor} % Para la representación de colores
+\usepackage{tikz,lipsum,lmodern} % Para la creación de boxes
+\usepackage[most]{tcolorbox} % Para la incorporación de colores en boxes
+\usepackage[margin=2cm, top=2cm, includefoot]{geometry} % Para establecer los márgenes del documento
+\usepackage{fancyhdr} % Definir el estilo de la página
+\usepackage[hidelinks]{hyperref} % Gestión de hipervínculos
+\usepackage{setspace} % Para la separación entre líneas
+\setstretch{1.2} % Para indicar el espacio entre líneas
+\usepackage{parskip} % Para arreglar la forma en la que se manejan los párrafos en el documento.
+\usepackage[figurename=Imagen]{caption} % Para cambiar el nombre del caption donde pone Figura
+\usepackage{ragged2e} % Para jugar con \justifying de cara a cuando hayamos terminado un \centering
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.8em plus 0.5em minus 0.2em} % Establece el espacio entre párrafos. 
+\setlength{\parfillskip}{\parindent plus 1fill}
+
+
+% Declaración de variables personalizadas
+\newcommand{\logoPortada}{Imagenes/portatil.png}
+\newcommand{\machineName}{Máquina de prueba}
+\newcommand{\logoMachine}{Imagenes/htb.png}
+\newcommand{\startDate}{18 de Marzo del 2026}
+\newcommand{\logoUser}{Imagenes/left_user.png}
+\newcommand{\logoBusiness}{Imagenes/empresa.png}
+
+% Definición de colores
+\definecolor{rojo}{HTML}{823F31}
+
+% Adicionales
+\addto\captionsspanish{\renewcommand{\contentsname}{Índice}}
+\setlength{\headheight}{40.2pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\includegraphics[width=4cm, height=1.5cm, keepaspectratio]{\logoUser}}\rhead{\includegraphics[height=1.5cm]{\logoBusiness}}
+\renewcommand{\headrulewidth}{2pt} % Para aumentar el tamaño de la barra
+
+
+\begin{document} % Inicio del documento
+  \cfoot{\thepage} % Para ver la numeración en las páginas
+  \begin{titlepage}
+    \centering
+    \includegraphics[width=\textwidth]{\logoPortada}\par
+    {\scshape\LARGE \textbf{Informe técnico}}\par\vspace{0.4cm}
+    {\Huge\textbf{\machineName}}
+    \vfill\vfill
+    \includegraphics[width=\textwidth]{\logoMachine}
+    \vfill
+  \begin{tcolorbox}[colback=black!5!white,colframe=black!75!black]
+    \centering
+    Este documento es confidencial y contiene información sensible.\\No debería ser impreso o compartido con terceras entidades.
+  \end{tcolorbox}
+  \vfill
+  {\large \startDate\par} 
+  \vfill
+  \end{titlepage}
+
+
+  % ------------------------------------------------------------------
+  % Comienzo del TOC 
+
+  \clearpage
+  \tableofcontents
+  \clearpage
+
+  % ------------------------------------------------------------------
+
+  \section{Antecedentes}
+  Contexto sobre la máquina. Ejemplo:
+
+  El presente documento recoge los resultados obtenidos durante la fase de auditoría realizada a la máquina \textbf{\machineName}, enumerando todos los vectores de ataque encontrados así como la explotación realizada para cada uno de estos.
+
+  Esta máquina ha sido descargada de la plataforma de \href{https://hackthebox.com}{\textbf{Hack The Box}}, una plataforma de entretenimiento y práctica para personas interesadas en la seguridad informática y en el hacking ético. 
+
+  A continuación, se proporciona un enlace directo a la máquina en cuestión:
+
+  \vspace{0.2cm}
+
+  \begin{tcolorbox}[
+  enhanced,
+  attach boxed title to top center={yshift=-3mm,yshifttext=-1mm},
+  colback=black!5!white,            % Fondo de la caja grande y del título
+  colframe=black!75!black,          % Borde de la caja
+  title=Dirección URL,               % Título
+  fonttitle=\bfseries,               % Negrita en el título
+  coltitle=black,                    % Texto del título negro
+  boxed title style={size=small, colback=black!5!white, colframe=black!75!black} % Fondo y borde del título igual que la caja
+]
+  \centering
+  \href{https://app.hackthebox.com/machines}{\textbf{https://app.hackthebox.com/machines}}
+  \end{tcolorbox}
+
+  \vspace{0.5cm}
+
+  \begin{figure}[h]
+  \centering
+    \setlength{\fboxrule}{1pt}
+    \fbox{\includegraphics[width=\textwidth]{Imagenes/portal.png}}
+    \caption{Página principal de la plataforma \textbf{Hack The box.}}
+  \end{figure}
+
+
+  \section{Objetivos}
+  
+  Los objetivos de la presente auditoría de seguridad se enfocan en la identificación de posibles vulnerabilidades y debilidades en la máquina \textbf{\machineName}, con el propósito de garantizar la integridad y confidencialidad de la información almacenada en ella.
+
+  Con este fin, se ha llevado a cabo un análisis exhaustivo de todos los servicios detectados que se encontraban expuestos en dicho servidor, recopilano información  detallada sobre aquellos que representan un riesgo potencial desde el punto de vista de la seguridad.
+
+  \clearpage
+  \subsection{Alcance}
+
+  A continuación, se representan los objetivos a cumplir para esta auditoría: 
+
+  \begin{itemize}
+    \item Identificar los puertos y servicios vulnerables
+    \item Realizar una explotación de las vulnerabilidades encontradas
+    \item Conseguir acceso al servidor mediante la explotación de los servicios vulnerables identificados
+    \item Enumerar vías potenciales de elevar privilegios en el sistema una vez este haya sido vulnerado
+  \end{itemize}
+
+  \subsection{Impedimentos y limitaciones}
+
+  Durante el proceso de auditoría, está terminantemente prohibido realizar alguna de las siguientes actividades:
+
+  \begin{itemize}
+    \item Realizar tareas que puedan ocasionar una \textbf{Denegación de Servicios} o afectar a la disponibilidad de los servicios expuestos. 
+    \item Borrar archivos residentes en el servidor una vez este haya sido vulnerado. 
+  \end{itemize}
+
+  \subsection{Resumen general}
+
+  Resumen general de todo lo que vamos a hacer en nuestra auditoría. 
+
+
+  \clearpage
+
+  \section{Reconocimiento}
+  \subsection{Enumeración de servicios expuestos}
+
+  A continuación, se adjunta una evidencia de los puertos y servicios identificados durante el reconocimiento aplicado con la herramienta \textbf{nmap}:
+
+  \begin{figure}[h]
+     \centering
+      \setlength{\fboxrule}{1pt}
+      \fbox{\includegraphics[width=\textwidth]{Imagenes/portatil.png}}
+      \caption{Enumeración de puertos con \textbf{nmap.}}
+  \end{figure}
+
+  \vspace{0.3cm}
+  En este caso, se identificaron X puertos activos corriendo por el protocolo TCP:
+
+  \vspace{0.5cm}
+
+  \centering
+  \begin{tikzpicture}[node distance=2cm, every node/.style={rectangle, draw, fill=white}]
+    \node (center) {TCP};
+    \node (port1) [below left of=center, node distance=3cm]{Puerto 80};
+    \node (port2) [below right of=center, node distance=3cm]{Puerto 2082};
+    \draw (center) -- (port1);
+    \draw (center) -- (port2);
+    
+  \end{tikzpicture} 
+
+  \vspace{0.5cm}
+
+  \justifying % Para quitar el \centering
+
+  Asimismo, no se encontraron puertos expuestos a través de otros protocolos, por lo que se priorizará la evaluación de los puertos identificados en el primer escaneo efectuado. 
+
+
+  \clearpage
+  \subsection{Enumeración de servidores web}
+
+
+
+\end{document}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
