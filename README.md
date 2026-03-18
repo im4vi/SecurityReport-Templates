@@ -1,24 +1,29 @@
-sudo apt update
-sudo apt install latexmk zathura texlive-full -y
+# LaTeX Setup Automation (Linux)
 
-hacer: 
-
-xdg-mime query default application/pdf
-xdg-mime default zathura.desktop application/pdf
-
-cd ~/.config && mkdir latexmk
-nano con esto dentro: $pdf_previewer = "zathura"; >> latexmkrc (tanto para user no privilegiado como para root)
+Script en Bash para automatizar la instalación y configuración de un entorno LaTeX completo con visualización en tiempo real.
 
 
-Creación del documento:
 
-cd /directorio/documento
-touch Documento.tex
+## Características:
 
-Para crear el formato pdf:
+Instalación automática de:
+  - `latexmk`
+  - `zathura`
+  - `texlive-full`
+- Configuración de visor PDF por defecto
+- Compilación en tiempo real
+- Interfaz visual
 
-latexmk -pdf Documento.tex -pvc
 
-Esto lo hacemos así para poder ir modificando el documento en tiempo real, de forma que en una ventana compilamos y en la otra vamos modificando y viendo los cambios.
+## Instalación
+
+```bash
+git clone https://github.com/im4vi/SecurityReport-Templates.git
+cd SecurityReport-Templates
+chmod +x setup.sh
+sudo ./setup.sh
+```
+
+Nuestro flujo de trabajo será abrir 2 terminales. En una tendremos nuestro compilador y en la otra nuestro editor.
 
 
