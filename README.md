@@ -25,5 +25,14 @@ sudo ./setup.sh
 ```
 
 Nuestro flujo de trabajo será abrir 2 terminales. En una tendremos nuestro compilador y en la otra nuestro editor.
+Para usarlo, simplemente en nuestro compilador haremos:
 
+```bash
+latexmk -pdf Documento.tex -pvc
+```
+Y abrimos con nuestro editor el *.tex:
+
+```bash
+nvim Plantilla.tex
+```
 
